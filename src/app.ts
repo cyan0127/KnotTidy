@@ -54,6 +54,7 @@ import {
   type ViewMode,
 } from "./types";
 import { SelfWriteGuard } from "./watch-guard";
+import { installWebviewGuard } from "./webview-guard";
 
 const VIEW_CYCLE: ViewMode[] = ["editor", "split", "map"];
 
@@ -711,6 +712,10 @@ export async function startApp(root: HTMLElement): Promise<void> {
     mindmap.fit();
   });
 
+  installWebviewGuard({
+    isDirty: () => dirty,
+  });
+
   window.addEventListener("keydown", (event) => {
     const mod = event.ctrlKey || event.metaKey;
     if (!mod) return;
@@ -772,6 +777,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
     const decision = await confirmUnsaved();
     if (decision === "cancel") return false;
     if (decision === "save") return saveCurrent();
+    setDirty(false);
     return true;
   });
 
