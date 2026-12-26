@@ -18,6 +18,12 @@
   ╰─────────────────────────────────────────────────────────────────────╯
 ```
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/desktop-split-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/desktop-split-light.png" />
+  <img alt="KnotTidy Windows desktop app in split view, with the Markdown editor on the left and the mind map on the right" src="docs/assets/desktop-split-light.png" width="100%" />
+</picture>
+
 **Untangle messy thoughts into clean mind maps.**  
 A lightweight, 100% offline, local-first Markdown mind-mapping desktop application built with **Tauri 2** and **[Markmap](https://markmap.js.org) 1.x** ([GitHub](https://github.com/markmap/markmap)).
 
@@ -46,13 +52,20 @@ A lightweight, 100% offline, local-first Markdown mind-mapping desktop applicati
 
 ## Preview
 
+Quiet Clarity (D-v2) 8-hue branch palette:
+
+![Palette D-v2](docs/assets/palette-d-v2.svg)
+
+<details>
+<summary>SVG export samples (light & dark renders from <code>docs/assets/preview-demo.md</code>)</summary>
+
 Light and dark mind-map renders from the public demo fixture in [`docs/assets/preview-demo.md`](docs/assets/preview-demo.md):
 
 ![KnotTidy light preview](docs/assets/preview-light.svg)
 
 ![KnotTidy dark preview](docs/assets/preview-dark.svg)
 
-![Palette D-v2](docs/assets/palette-d-v2.svg)
+</details>
 
 ---
 
