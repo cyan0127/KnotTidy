@@ -18,6 +18,12 @@
   ╰─────────────────────────────────────────────────────────────────────╯
 ```
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/desktop-split-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/desktop-split-light.png" />
+  <img alt="KnotTidy Windows desktop app in split view, with the Markdown editor on the left and the mind map on the right" src="docs/assets/desktop-split-light.png" width="100%" />
+</picture>
+
 **Untangle messy thoughts into clean mind maps.**  
 A lightweight, 100% offline, local-first Markdown mind-mapping desktop application built with **Tauri 2** and **[Markmap](https://markmap.js.org) 1.x** ([GitHub](https://github.com/markmap/markmap)).
 

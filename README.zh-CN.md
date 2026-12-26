@@ -18,6 +18,12 @@
   ╰─────────────────────────────────────────────────────────────────────╯
 ```
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/desktop-split-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/desktop-split-light.png" />
+  <img alt="KnotTidy Windows 桌面应用分屏界面：左侧为 Markdown 编辑器，右侧为思维导图" src="docs/assets/desktop-split-light.png" width="100%" />
+</picture>
+
 **将零散的思绪理顺为清晰的思维导图。**  
 一款基于 **Tauri 2** 与 **[Markmap](https://markmap.js.org) 1.x**（[GitHub](https://github.com/markmap/markmap)）构建的轻量级、100% 离线、本地优先的 Markdown 思维导图桌面应用。
 
