@@ -1,7 +1,7 @@
 {
   "name": "knottidy",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "KnotTidy Desktop — 100% local Markdown mind-mapping",
   "type": "module",
   "scripts": {

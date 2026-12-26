@@ -167,6 +167,7 @@ markmap:
   layout: two-sided     # tree | two-sided | org-chart
   colorScheme: auto     # light | dark | auto
   foldLevel: 2          # 超过第 2 级的分支默认折叠
+  maxWidth: 360         # 节点换行宽度（像素）；0 表示不换行
 ---
 
 # 我的脑图
@@ -182,4 +183,5 @@ markmap:
 | `Ctrl+Shift+S` | 另存为 |
 | `Ctrl+\` | 切换视图（仅编辑 / 左右分屏 / 仅脑图） |
 | `Ctrl+0` | 脑图一键居中自适应窗口 |
+| `Ctrl+L` | 切换编辑锁定（只读） |
 | `Tab` / `Shift+Tab` | 编辑器增加 / 减少缩进 |

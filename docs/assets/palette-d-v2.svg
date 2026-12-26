@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">KnotTidy Palette D-v2</title>
+  <desc id="desc">Quiet Clarity ordered-recognition branch colors for light and dark surfaces.</desc>
+  <rect width="640" height="360" fill="#F8F6F2"/>
+  <text x="24" y="32" fill="#22201D" font-family='"Noto Sans CJK SC", "Noto Sans CJK TC", "Noto Sans CJK JP", "Noto Sans CJK KR", "Source Han Sans SC", "Source Han Sans", "Microsoft YaHei UI", "Microsoft JhengHei UI", "Yu Gothic UI", "Malgun Gothic", "Segoe UI", "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", -apple-system, sans-serif' font-size="18" font-weight="650">Palette D-v2 · Quiet Clarity</text>
+  <g font-family='"Noto Sans CJK SC", "Noto Sans CJK TC", "Noto Sans CJK JP", "Noto Sans CJK KR", "Source Han Sans SC", "Source Han Sans", "Microsoft YaHei UI", "Microsoft JhengHei UI", "Yu Gothic UI", "Malgun Gothic", "Segoe UI", "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", -apple-system, sans-serif'>
+    
+    <rect x="24" y="56" width="168" height="28" rx="6" fill="#005C7A"/>
+    <rect x="204" y="56" width="168" height="28" rx="6" fill="#7CC7E4"/>
+    <text x="388" y="75" fill="#22201D" font-size="13">01  #005C7A  /  #7CC7E4</text>
+    <rect x="24" y="92" width="168" height="28" rx="6" fill="#924F26"/>
+    <rect x="204" y="92" width="168" height="28" rx="6" fill="#DC9974"/>
+    <text x="388" y="111" fill="#22201D" font-size="13">02  #924F26  /  #DC9974</text>
+    <rect x="24" y="128" width="168" height="28" rx="6" fill="#32662D"/>
+    <rect x="204" y="128" width="168" height="28" rx="6" fill="#99CE92"/>
+    <text x="388" y="147" fill="#22201D" font-size="13">03  #32662D  /  #99CE92</text>
+    <rect x="24" y="164" width="168" height="28" rx="6" fill="#76376E"/>
+    <rect x="204" y="164" width="168" height="28" rx="6" fill="#D292C8"/>
+    <text x="388" y="183" fill="#22201D" font-size="13">04  #76376E  /  #D292C8</text>
+    <rect x="24" y="200" width="168" height="28" rx="6" fill="#7F610D"/>
+    <rect x="204" y="200" width="168" height="28" rx="6" fill="#E0C07B"/>
+    <text x="388" y="219" fill="#22201D" font-size="13">05  #7F610D  /  #E0C07B</text>
+    <rect x="24" y="236" width="168" height="28" rx="6" fill="#3B498E"/>
+    <rect x="204" y="236" width="168" height="28" rx="6" fill="#94A7ED"/>
+    <text x="388" y="255" fill="#22201D" font-size="13">06  #3B498E  /  #94A7ED</text>
+    <rect x="24" y="272" width="168" height="28" rx="6" fill="#923A38"/>
+    <rect x="204" y="272" width="168" height="28" rx="6" fill="#EC9690"/>
+    <text x="388" y="291" fill="#22201D" font-size="13">07  #923A38  /  #EC9690</text>
+    <rect x="24" y="308" width="168" height="28" rx="6" fill="#096754"/>
+    <rect x="204" y="308" width="168" height="28" rx="6" fill="#84D3BD"/>
+    <text x="388" y="327" fill="#22201D" font-size="13">08  #096754  /  #84D3BD</text>
+  </g>
+</svg>

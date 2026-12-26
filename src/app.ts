@@ -3,7 +3,17 @@ import {
   applyExportFrontmatter,
   buildOfflineHtml,
 } from "./export-html";
-import { detectLanguage, t, type MessageKey } from "./i18n";
+import {
+  canOverwriteSave,
+  createEditLock,
+  toggleEditLock,
+} from "./edit-lock";
+import { detectLanguage, languageLabel, LOCALES, t, type MessageKey } from "./i18n";
+import {
+  DEFAULT_MAX_WIDTH,
+  MAX_WIDTH_SNAP_STOPS,
+  normalizeMaxWidth,
+} from "./render-pipeline";
 import {
   MISSING_IMAGE_PLACEHOLDER,
   REMOTE_IMAGE_PLACEHOLDER,
@@ -80,6 +90,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
   let savedContent = DEFAULT_MARKDOWN;
   let dirty = false;
   let rendering = false;
+  let editLock = createEditLock(false);
   const writeGuard = new SelfWriteGuard();
   const imageCache = new Map<string, string>();
 
@@ -139,6 +150,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
             </select>
           </label>
           <button type="button" data-action="fit"></button>
+          <button type="button" data-action="edit-lock"></button>
           <label><span data-label="colorScheme"></span>
             <select data-setting="scheme">
               <option value="light"></option>
@@ -149,7 +161,9 @@ export async function startApp(root: HTMLElement): Promise<void> {
         </div>
         <div class="toolbar-group grow"></div>
         <div class="toolbar-group">
-          <button type="button" data-action="lang"></button>
+          <label><span data-label="language"></span>
+            <select data-setting="language"></select>
+          </label>
         </div>
       </header>
       <div class="banner" hidden data-banner>
@@ -158,11 +172,25 @@ export async function startApp(root: HTMLElement): Promise<void> {
         <button type="button" data-action="keep-local"></button>
       </div>
       <main class="workspace" data-view-mode="split">
-        <section class="pane editor-pane" data-editor-host></section>
+        <section class="pane editor-pane">
+          <div class="editor-status" data-editor-status hidden></div>
+          <div data-editor-host></div>
+        </section>
         <div class="splitter" data-splitter tabindex="0" role="separator" aria-orientation="vertical"></div>
         <section class="pane map-pane">
           <svg class="map-svg" data-map></svg>
           <div class="map-toolbar" data-map-toolbar></div>
+          <div class="view-settings">
+            <button type="button" data-action="view-settings-toggle"></button>
+            <div class="view-settings-panel" hidden data-view-settings>
+              <label>
+                <span data-label="wrapWidth"></span>
+                <input type="range" min="0" max="4" step="0.5" data-setting="maxWidth" />
+                <strong data-max-width-value></strong>
+              </label>
+              <p class="view-settings-hint" data-label="wrapWidthHint"></p>
+            </div>
+          </div>
         </section>
       </main>
       <div class="drop-hint" hidden data-drop-hint></div>
@@ -189,6 +217,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
       theme: settings.theme,
       layout: settings.layout,
       colorScheme: settings.colorScheme,
+      maxWidth: normalizeMaxWidth(settings.maxWidth, DEFAULT_MAX_WIDTH),
     },
   );
 
@@ -236,7 +265,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
   };
 
   const applyLanguage = () => {
-    document.documentElement.lang = language === "zh-CN" ? "zh-CN" : "en";
+    document.documentElement.lang = language;
     root.querySelector('[data-action="new"]')!.textContent = label("newFile");
     root.querySelector('[data-action="open"]')!.textContent = label("open");
     root.querySelector('[data-action="save"]')!.textContent = label("save");
@@ -256,8 +285,18 @@ export async function startApp(root: HTMLElement): Promise<void> {
     root.querySelector('[data-label="foldDepth"]')!.textContent = label("foldDepth");
     root.querySelector('[data-label="colorScheme"]')!.textContent = label("colorScheme");
     root.querySelector('[data-action="fit"]')!.textContent = label("fit");
-    root.querySelector('[data-action="lang"]')!.textContent =
-      language === "en" ? label("chinese") : label("english");
+    root.querySelector('[data-action="edit-lock"]')!.textContent = editLock.locked
+      ? label("editUnlock")
+      : label("editLock");
+    root.querySelector('[data-action="view-settings-toggle"]')!.textContent = label("viewSettings");
+    root.querySelector('[data-label="language"]')!.textContent = label("language");
+    root.querySelector('[data-label="wrapWidth"]')!.textContent = label("wrapWidth");
+    root.querySelector('[data-label="wrapWidthHint"]')!.textContent = label("wrapWidthHint");
+    const languageSelect = root.querySelector<HTMLSelectElement>('[data-setting="language"]')!;
+    languageSelect.innerHTML = LOCALES.map(
+      (code) => `<option value="${code}">${languageLabel(language, code)}</option>`,
+    ).join("");
+    languageSelect.value = language;
     root.querySelector('[data-banner-text]')!.textContent = label("externalBanner");
     root.querySelector('[data-action="reload"]')!.textContent = label("reload");
     root.querySelector('[data-action="keep-local"]')!.textContent = label("keepLocal");
@@ -279,8 +318,30 @@ export async function startApp(root: HTMLElement): Promise<void> {
     schemeSelect.options[0].text = label("light");
     schemeSelect.options[1].text = label("dark");
     schemeSelect.options[2].text = label("followSystem");
+    applyLockChrome();
     renderRecent();
     void updateTitle();
+  };
+
+  const applyLockChrome = () => {
+    const status = root.querySelector<HTMLElement>("[data-editor-status]")!;
+    status.hidden = !editLock.locked;
+    status.textContent = label("editLocked");
+    const saveButton = root.querySelector<HTMLButtonElement>('[data-action="save"]')!;
+    saveButton.disabled = !canOverwriteSave(editLock);
+    editor.setLocked(editLock.locked);
+    root.querySelector('[data-action="edit-lock"]')!.textContent = editLock.locked
+      ? label("editUnlock")
+      : label("editLock");
+  };
+
+  const syncMaxWidthControl = () => {
+    const slider = root.querySelector<HTMLInputElement>('[data-setting="maxWidth"]')!;
+    const value = normalizeMaxWidth(settings.maxWidth, DEFAULT_MAX_WIDTH);
+    const stopIndex = MAX_WIDTH_SNAP_STOPS.indexOf(value as (typeof MAX_WIDTH_SNAP_STOPS)[number]);
+    slider.value = String(stopIndex === -1 ? 1.5 : stopIndex);
+    const readout = root.querySelector<HTMLElement>("[data-max-width-value]")!;
+    readout.textContent = value === 0 ? label("wrapNone") : `${value}px`;
   };
 
   const applyViewMode = () => {
@@ -367,7 +428,9 @@ export async function startApp(root: HTMLElement): Promise<void> {
     setDirty(false);
     banner.hidden = true;
     await renderMap(true);
-    settings = await loadSettings();
+    settings = { ...DEFAULT_SETTINGS, ...(await loadSettings()) };
+    settings.maxWidth = normalizeMaxWidth(settings.maxWidth, DEFAULT_MAX_WIDTH);
+    syncMaxWidthControl();
     renderRecent();
   };
 
@@ -403,7 +466,8 @@ export async function startApp(root: HTMLElement): Promise<void> {
       }
       savedContent = content;
       setDirty(false);
-      settings = await loadSettings();
+      settings = { ...DEFAULT_SETTINGS, ...(await loadSettings()) };
+      settings.maxWidth = normalizeMaxWidth(settings.maxWidth, DEFAULT_MAX_WIDTH);
       renderRecent();
       return true;
     } catch {
@@ -413,6 +477,10 @@ export async function startApp(root: HTMLElement): Promise<void> {
   };
 
   const saveCurrent = async (): Promise<boolean> => {
+    if (!canOverwriteSave(editLock) && filePath) {
+      window.alert(label("saveLocked"));
+      return false;
+    }
     if (!filePath) return saveAs();
     return saveToPath(filePath);
   };
@@ -452,6 +520,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
           theme: settings.theme,
           layout: settings.layout,
           colorScheme: settings.colorScheme,
+          maxWidth: settings.maxWidth,
         }),
         false,
       );
@@ -464,6 +533,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
           theme: settings.theme,
           layout: settings.layout,
           colorScheme: settings.colorScheme,
+          maxWidth: settings.maxWidth,
         });
         const path = await pickSavePath(`${stem}.html`, label("htmlFilter"), ["html"]);
         if (!path) return;
@@ -530,6 +600,24 @@ export async function startApp(root: HTMLElement): Promise<void> {
   (root.querySelector('[data-setting="theme"]') as HTMLSelectElement).value = settings.theme;
   (root.querySelector('[data-setting="layout"]') as HTMLSelectElement).value = settings.layout;
   (root.querySelector('[data-setting="scheme"]') as HTMLSelectElement).value = settings.colorScheme;
+  settings.maxWidth = normalizeMaxWidth(settings.maxWidth, DEFAULT_MAX_WIDTH);
+  syncMaxWidthControl();
+
+  root.querySelector('[data-setting="maxWidth"]')!.addEventListener("input", (event) => {
+    const raw = Number((event.target as HTMLInputElement).value);
+    const index = Math.min(4, Math.max(0, Math.round(raw)));
+    settings.maxWidth = MAX_WIDTH_SNAP_STOPS[index] ?? DEFAULT_MAX_WIDTH;
+    mindmap.setMaxWidth(settings.maxWidth);
+    syncMaxWidthControl();
+    void persistSettings();
+    void renderMap(false);
+  });
+
+  root.querySelector('[data-setting="language"]')!.addEventListener("change", (event) => {
+    language = (event.target as HTMLSelectElement).value as Language;
+    applyLanguage();
+    void persistSettings();
+  });
 
   root.addEventListener("click", (event) => {
     const target = event.target as HTMLElement;
@@ -556,6 +644,9 @@ export async function startApp(root: HTMLElement): Promise<void> {
         recentPanel.hidden = true;
         exportPanel.hidden = true;
       }
+      if (!target.closest(".view-settings")) {
+        root.querySelector<HTMLElement>("[data-view-settings]")!.hidden = true;
+      }
       return;
     }
     if (action === "new") void newFile();
@@ -568,10 +659,13 @@ export async function startApp(root: HTMLElement): Promise<void> {
     if (action === "save") void saveCurrent();
     if (action === "save-as") void saveAs();
     if (action === "fit") mindmap.fit();
-    if (action === "lang") {
-      language = language === "en" ? "zh-CN" : "en";
-      applyLanguage();
-      void persistSettings();
+    if (action === "edit-lock") {
+      editLock = toggleEditLock(editLock);
+      applyLockChrome();
+    }
+    if (action === "view-settings-toggle") {
+      const panel = root.querySelector<HTMLElement>("[data-view-settings]")!;
+      panel.hidden = !panel.hidden;
     }
     if (action === "recent-toggle") {
       exportPanel.hidden = true;
@@ -617,7 +711,11 @@ export async function startApp(root: HTMLElement): Promise<void> {
   window.addEventListener("keydown", (event) => {
     const mod = event.ctrlKey || event.metaKey;
     if (!mod) return;
-    if (event.key.toLowerCase() === "s" && event.shiftKey) {
+    if (event.key.toLowerCase() === "l") {
+      event.preventDefault();
+      editLock = toggleEditLock(editLock);
+      applyLockChrome();
+    } else if (event.key.toLowerCase() === "s" && event.shiftKey) {
       event.preventDefault();
       void saveAs();
     } else if (event.key.toLowerCase() === "s") {
@@ -676,6 +774,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
 
   applyChromeTheme();
   applyLanguage();
+  applyLockChrome();
   applyViewMode();
   await renderMap(true);
 }
