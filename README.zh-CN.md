@@ -62,12 +62,15 @@ npm run build
 npm run tauri build
 ```
 
-Windows CI 会同时产出 `.msi` / `.exe` 安装包，以及便携版 `KnotTidy-portable-win-x64.zip`。当 `KnotTidy.exe` 旁存在 `portable.flag`、`portable.txt` 或 `data/` 目录时，偏好设置会写入本地 `data/` 文件夹。
+Pull Request 与 `main` 会跑快速 CI。推送带注释的 `vMAJOR.MINOR.PATCH` 标签后，会构建 Windows `.msi` / `.exe` 安装包，以及便携版 `KnotTidy-portable-win-x64.zip`。当 `KnotTidy.exe` 旁存在 `portable.flag`、`portable.txt` 或 `data/` 目录时，偏好设置会写入本地 `data/` 文件夹。
 
 ## 📋 相关文档
 
 - [Markdown 编写指南（简体中文）](./docs/MARKDOWN_GUIDE.zh-CN.md)（[English](./docs/MARKDOWN_GUIDE.md)）
 - [产品需求文档（v1.0 MVP，英文版）](./PRD.md)
+- [贡献指南](./CONTRIBUTING.md)
+- [GitHub Flow](./docs/GITHUB_FLOW.md)
+- [桌面端 QA 清单](./docs/DESKTOP_QA.md)
 
 ---
 

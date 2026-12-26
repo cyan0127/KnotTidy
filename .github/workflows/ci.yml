@@ -1,0 +1,243 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "README*.md"
+      - "PRD.md"
+      - "CONTRIBUTING.md"
+  pull_request:
+    paths-ignore:
+      - "docs/**"
+      - "README*.md"
+      - "PRD.md"
+      - "CONTRIBUTING.md"
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Tauri system libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libappindicator3-dev \
+            librsvg2-dev \
+            patchelf \
+            libgtk-3-dev \
+            pkg-config \
+            build-essential
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Run checks
+        id: checks
+        run: |
+          set +e
+          mkdir -p ci-logs
+
+          run_check() {
+            local name="$1"
+            shift
+            echo "::group::${name}"
+            "$@" >"ci-logs/${name}.log" 2>&1
+            local status=$?
+            echo "${status}" >"ci-logs/${name}.status"
+            cat "ci-logs/${name}.log"
+            echo "::endgroup::"
+            return 0
+          }
+
+          run_check typecheck npm run typecheck
+          run_check vitest npm test
+          run_check vite-build npm run build
+          run_check cargo-check bash -lc 'cd src-tauri && cargo check'
+          run_check cargo-test bash -lc 'cd src-tauri && cargo test'
+
+      - name: Generate test report
+        if: always()
+        env:
+          COMMIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          GIT_REF: ${{ github.head_ref || github.ref }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          logs = Path("ci-logs")
+          checks = [
+              ("Typecheck", "typecheck"),
+              ("Vitest", "vitest"),
+              ("Vite Build", "vite-build"),
+              ("Cargo Check", "cargo-check"),
+              ("Cargo Test", "cargo-test"),
+          ]
+
+          def read_status(name: str) -> str:
+              path = logs / f"{name}.status"
+              if not path.exists():
+                  return "1"
+              return path.read_text(encoding="utf-8").strip() or "1"
+
+          ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
+
+          def read_log(name: str) -> str:
+              path = logs / f"{name}.log"
+              if not path.exists():
+                  return "(no output captured)"
+              return ANSI.sub("", path.read_text(encoding="utf-8", errors="replace"))
+
+          def vitest_counts(text: str) -> str:
+              match = re.search(
+                  r"Tests\s+(?:(\d+)\s+failed\s+\|\s+)?(?:(\d+)\s+passed)?(?:\s+\|\s+)?(?:(\d+)\s+skipped)?(?:\s+\((\d+)\))?",
+                  text,
+              )
+              if not match:
+                  files = re.search(r"Test Files\s+.*?(\d+)\s+passed", text)
+                  if files:
+                      return f"{files.group(1)} files passed"
+                  return "counts unavailable"
+              failed = match.group(1) or "0"
+              passed = match.group(2) or "0"
+              skipped = match.group(3) or "0"
+              total = match.group(4)
+              summary = f"{passed} passed, {failed} failed, {skipped} skipped"
+              if total:
+                  summary += f" ({total} total)"
+              return summary
+
+          def cargo_counts(text: str) -> str:
+              matches = re.findall(
+                  r"test result: \w+\.\s+(\d+) passed;\s+(\d+) failed;\s+(\d+) ignored;",
+                  text,
+              )
+              if not matches:
+                  return "counts unavailable"
+              passed = sum(int(item[0]) for item in matches)
+              failed = sum(int(item[1]) for item in matches)
+              ignored = sum(int(item[2]) for item in matches)
+              return f"{passed} passed, {failed} failed, {ignored} ignored"
+
+          rows = []
+          all_passed = True
+          for label, name in checks:
+              status = read_status(name)
+              passed = status == "0"
+              all_passed = all_passed and passed
+              log = read_log(name)
+              if name == "vitest":
+                  counts = vitest_counts(log)
+              elif name == "cargo-test":
+                  counts = cargo_counts(log)
+              elif passed:
+                  counts = "ok"
+              else:
+                  counts = "failed"
+              rows.append((label, "pass" if passed else "fail", counts, log, name))
+
+          overall = "PASS" if all_passed else "FAIL"
+          badge = (
+              "https://img.shields.io/badge/CI-PASS-2ea44f"
+              if all_passed
+              else "https://img.shields.io/badge/CI-FAIL-cf222e"
+          )
+          commit = os.environ.get("COMMIT_SHA", "")
+          ref = os.environ.get("GIT_REF", "")
+
+          lines = [
+              "# KnotTidy CI test report",
+              "",
+              f"![CI {overall}]({badge})",
+              "",
+              f"- **Commit:** `{commit}`",
+              f"- **Ref:** `{ref}`",
+              f"- **Overall:** **{overall}**",
+              "",
+              "| Check | Status | Counts |",
+              "| --- | --- | --- |",
+          ]
+          for label, status, counts, _log, _name in rows:
+              lines.append(f"| {label} | {status} | {counts} |")
+
+          lines.extend(["", "## Test output", ""])
+          for label, _status, _counts, log, name in rows:
+              if name not in {"vitest", "cargo-test"}:
+                  continue
+              safe_log = log.replace("```", "'''")
+              lines.extend(
+                  [
+                      "<details>",
+                      f"<summary>{label} output</summary>",
+                      "",
+                      "```text",
+                      safe_log.rstrip() or "(empty)",
+                      "```",
+                      "",
+                      "</details>",
+                      "",
+                  ]
+              )
+
+          Path("test-report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
+
+      - name: Append test report to job summary
+        if: always()
+        run: |
+          if [ -f test-report.md ]; then
+            cat test-report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Publish test report to Pull Request Artifacts
+        if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh extension install github/gh-pr-artifact --force
+          gh pr-artifact publish "${{ github.event.pull_request.html_url }}" \
+            --name ci-test-report \
+            --commit "${{ github.event.pull_request.head.sha }}" \
+            --body-file test-report.md
+
+      - name: Fail if any check failed
+        if: always()
+        run: |
+          failed=0
+          for name in typecheck vitest vite-build cargo-check cargo-test; do
+            status="$(cat "ci-logs/${name}.status" 2>/dev/null || echo 1)"
+            if [ "${status}" != "0" ]; then
+              echo "${name} failed with status ${status}"
+              failed=1
+            else
+              echo "${name} passed"
+            fi
+          done
+          exit "${failed}"
