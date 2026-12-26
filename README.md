@@ -31,10 +31,16 @@ A lightweight, 100% offline, local-first Markdown mind-mapping desktop applicati
   Enforces a strict static Content Security Policy (CSP) at the WebView level (`connect-src 'none'`). Remote images (`http://` / `https://`) are always blocked in v1.0 to prevent IP leakage, while local relative images are safely scoped to the opened document's directory.
 - **Split-View Live Editing**  
   Edit Markdown on the left and watch your mind map render in real time on the right. Supports Editor-only, Split, and Map-only view modes, unsaved-change protection, and external file watching.
+- **Readable wrapping & ordered lists**  
+  Long nodes wrap at a **360px** default. A map-corner snap slider offers `240 / 320 / 400 / 520 / off`, and YAML `markmap.maxWidth` can override the wrap width. Ordered lists keep `1.`, `2.`, `3.` numbering, including nested lists, without rewriting the `.md` file on disk.
+- **Quiet Clarity (D-v2) palette & surfaces**  
+  An ordered 8-hue branch palette colors top-level branches, and descendants inherit that color. Light mode uses **Warm Paper** (`#F8F6F2`); dark mode uses **Deep Warm Charcoal** (`#181715`). Text uses a zero-bundled CJK/Latin font fallback stack.
+- **Edit Lock**  
+  `Ctrl+L` / `Cmd+L` makes the document read-only so accidental edits and overwrites are blocked. Copy, export, pan/zoom, and external reload still work. The empty canvas uses `grab` / `grabbing` cursors while panning.
 - **Built-in Themes & Layouts**  
   Switch seamlessly between Markmap 1.x native **Classic**, **Cards**, and **Minimal** themes (with Light/Dark mode) and **Tree**, **Two-Sided**, and **Org-Chart** layouts.
 - **Standalone Offline Export**  
-  Export as a single self-contained `.html` file (works completely offline), vector `.svg`, or high-DPI `.png` (`1x` / `2x` / `3x`).
+  Export as a single self-contained `.html` file (works completely offline), vector `.svg`, or high-DPI `.png` (`1x` / `2x` / `3x`). Offline HTML export merges view settings into YAML frontmatter and keeps user-defined fields. Live view, SVG, PNG, and HTML exports render with the same wrap, theme, and palette settings.
 - **Six-language UI**  
   Instant switching among Simplified Chinese, English, Traditional Chinese, Japanese, Korean, and Spanish with persistent local preferences.
 
