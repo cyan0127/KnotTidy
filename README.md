@@ -50,6 +50,7 @@ A lightweight, 100% offline, local-first Markdown mind-mapping desktop applicati
 
 ## 📋 Documentation
 
+- [Markdown Writing Guide](./docs/MARKDOWN_GUIDE.md) ([简体中文](./docs/MARKDOWN_GUIDE.zh-CN.md))
 - [Product Requirements Document (v1.0 MVP)](./PRD.md)
 
 ---
