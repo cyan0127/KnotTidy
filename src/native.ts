@@ -1,8 +1,11 @@
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
-import type { AppSettings, FilePayload, ImagePayload } from "./types";
+import type { AppSettings, ColorSchemePref, FilePayload, ImagePayload } from "./types";
 import { DEFAULT_SETTINGS } from "./types";
+
+/** Native Tauri window theme. `null` follows the OS theme. */
+export type NativeWindowTheme = "light" | "dark" | null;
 
 const WEB_SETTINGS_KEY = "knottidy.settings";
 
@@ -101,6 +104,22 @@ export async function setWindowTitle(title: string): Promise<void> {
   document.title = title;
   if (!runningInTauri()) return;
   await getCurrentWindow().setTitle(title);
+}
+
+export function nativeWindowThemeForColorScheme(
+  scheme: ColorSchemePref,
+): NativeWindowTheme {
+  if (scheme === "light" || scheme === "dark") return scheme;
+  return null;
+}
+
+export async function setWindowTheme(scheme: ColorSchemePref): Promise<void> {
+  if (!runningInTauri()) return;
+  try {
+    await getCurrentWindow().setTheme(nativeWindowThemeForColorScheme(scheme));
+  } catch {
+    // Title-bar theming is best-effort on unsupported platforms.
+  }
 }
 
 export async function onFileChanged(
