@@ -1,0 +1,42 @@
+name: Feature Request / 功能建议
+description: Suggest an improvement or new capability for KnotTidy / 为 KnotTidy 提出改进或新功能建议
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        KnotTidy is designed to stay lightweight, 100% offline, and zero-telemetry. Share your idea below!
+        KnotTidy 坚持轻量、纯本地离线、零遥测的设计原则，欢迎提出你的想法！
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Use Case / Problem / 使用场景与痛点
+      description: What problem does this solve or what workflow would it improve? / 这个功能想解决什么痛点或优化什么场景？
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution / 期望方案
+      description: Describe how you envision this working / 描述你希望的交互或实现方式
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: offline_check
+    attributes:
+      label: Offline & Privacy Alignment / 离线与隐私原则确认
+      options:
+        - label: This feature can work 100% locally without outbound network requests / 该功能可 100% 本地离线运行，无需外网请求
+          required: false
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional Context / 补充说明
+      description: Mockups, references, or alternatives considered / 如有参考案例、草图或备选方案可贴在这里
+    validations:
+      required: false
