@@ -50,6 +50,7 @@
 
 ## 📋 相关文档
 
+- [Markdown 编写指南（简体中文）](./docs/MARKDOWN_GUIDE.zh-CN.md)（[English](./docs/MARKDOWN_GUIDE.md)）
 - [产品需求文档（v1.0 MVP，英文版）](./PRD.md)
 
 ---
