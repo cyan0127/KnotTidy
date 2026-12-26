@@ -1,6 +1,6 @@
 [package]
 name = "knottidy"
-version = "1.0.0"
+version = "0.1.0"
 description = "KnotTidy Desktop — 100% local Markdown mind-mapping"
 authors = ["Cyan"]
 edition = "2021"

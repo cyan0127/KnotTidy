@@ -73,7 +73,7 @@ Reference the images from `ui-report.md` with normal Markdown image syntax so th
    ```
 5. The `v*` tag triggers [`.github/workflows/release.yml`](../.github/workflows/release.yml), which builds the Windows `.msi` / `.exe` installers and `KnotTidy-portable-win-x64.zip`, writes `SHA256SUMS.txt`, and creates or updates the GitHub Release for that tag.
 
-Tag format: `vMAJOR.MINOR.PATCH` (example: `v1.0.0`).
+Tag format: `vMAJOR.MINOR.PATCH` (example: `v0.1.0`).
 
 `workflow_dispatch` on `release.yml` builds the same Windows artifacts without creating a GitHub Release.
 
