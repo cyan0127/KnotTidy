@@ -38,6 +38,7 @@ import {
   runningInTauri,
   saveMarkdown,
   saveSettings,
+  setWindowTheme,
   setWindowTitle,
   stopWatching,
   writeExportFile,
@@ -80,6 +81,7 @@ function downloadBlob(filename: string, blob: Blob): void {
 
 export async function startApp(root: HTMLElement): Promise<void> {
   let settings: AppSettings = { ...DEFAULT_SETTINGS, ...(await loadSettings()) };
+  void setWindowTheme(settings.colorScheme);
   if (!settings.language) {
     settings.language = detectLanguage(await detectLocale());
     await saveSettings(settings);
@@ -236,6 +238,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
       scheme === "dark" ||
       (scheme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
     document.documentElement.dataset.theme = dark ? "dark" : "light";
+    void setWindowTheme(scheme);
   };
 
   const updateTitle = async () => {
