@@ -62,12 +62,15 @@ npm run build
 npm run tauri build
 ```
 
-Windows CI builds the `.msi` / `.exe` installers and a portable `KnotTidy-portable-win-x64.zip`. Portable mode stores preferences in a local `data/` folder when `portable.flag`, `portable.txt`, or `data/` sits next to `KnotTidy.exe`.
+Pull requests and `main` run the fast CI gate. Pushing an annotated `vMAJOR.MINOR.PATCH` tag builds the Windows `.msi` / `.exe` installers and a portable `KnotTidy-portable-win-x64.zip`. Portable mode stores preferences in a local `data/` folder when `portable.flag`, `portable.txt`, or `data/` sits next to `KnotTidy.exe`.
 
 ## 📋 Documentation
 
 - [Markdown Writing Guide](./docs/MARKDOWN_GUIDE.md) ([简体中文](./docs/MARKDOWN_GUIDE.zh-CN.md))
 - [Product Requirements Document (v1.0 MVP)](./PRD.md)
+- [Contributing](./CONTRIBUTING.md)
+- [GitHub Flow](./docs/GITHUB_FLOW.md)
+- [Desktop QA checklist](./docs/DESKTOP_QA.md)
 
 ---
 

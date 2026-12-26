@@ -1,0 +1,14 @@
+---
+description: GitHub Flow branch, PR, tag, and release conventions for this repo
+alwaysApply: true
+---
+
+# GitHub Flow
+
+- Default branch is `main`; keep it typechecking, testing, and building.
+- Use short-lived branches: `feat/`, `fix/`, `docs/`, `chore/`.
+- Integrate via pull requests into `main` (self-review is OK). Keep `ci.yml` green and check the PR **Artifacts** tab for `ci-test-report`.
+- Do not introduce Git Flow (`develop`, long-lived `release/*`) unless explicitly requested.
+- Before tagging a release, keep `package.json`, `src-tauri/tauri.conf.json`, and `src-tauri/Cargo.toml` versions in sync.
+- Ship with annotated tags `vMAJOR.MINOR.PATCH`; pushing the tag runs `release.yml` and publishes the GitHub Release.
+- Full detail: `docs/GITHUB_FLOW.md`, `docs/DESKTOP_QA.md`, and `CONTRIBUTING.md`.
