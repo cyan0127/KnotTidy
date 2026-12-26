@@ -1,5 +1,7 @@
 # KnotTidy
 
+**English** | [简体中文](./README.zh-CN.md)
+
 ```text
   ╭─────────────────────────────────────────────────────────────────────╮
   │   _  __            _  _____ _     _                                 │
@@ -17,22 +19,22 @@
 ```
 
 **Untangle messy thoughts into clean mind maps.**  
-A lightweight, 100% offline, local-first Markdown mind-mapping desktop application built with **Tauri 2** and **Markmap**.
+A lightweight, 100% offline, local-first Markdown mind-mapping desktop application built with **Tauri 2** and **Markmap 1.x**.
 
 ---
 
 ## ✨ Features
 
 - **100% Offline & Zero Telemetry**  
-  No network requests, no external CDNs, and no tracking. All assets (including KaTeX math fonts) are bundled locally.
+  No network requests, no external CDNs, and no tracking. All `@markmap/*` (1.x) packages and MathJax math rendering assets are bundled locally.
 - **Privacy & Security First**  
-  Blocks remote images in Markdown by default to prevent IP leakage, with a strict Content Security Policy (CSP) enforced at the WebView level.
+  Enforces a strict static Content Security Policy (CSP) at the WebView level (`connect-src 'none'`). Remote images (`http://` / `https://`) are always blocked in v1.0 to prevent IP leakage, while local relative images are safely scoped to the opened document's directory.
 - **Split-View Live Editing**  
-  Edit Markdown on the left and watch your mind map render in real time on the right. Supports Editor-only, Split, and Map-only view modes.
-- **Built-in Visual Themes**  
-  Switch seamlessly between **Classic**, **Cards**, and **Minimal** themes with full Light and Dark mode support.
+  Edit Markdown on the left and watch your mind map render in real time on the right. Supports Editor-only, Split, and Map-only view modes, unsaved-change protection, and external file watching.
+- **Built-in Themes & Layouts**  
+  Switch seamlessly between Markmap 1.x native **Classic**, **Cards**, and **Minimal** themes (with Light/Dark mode) and **Tree**, **Two-Sided**, and **Org-Chart** layouts.
 - **Standalone Offline Export**  
-  Export as a single self-contained `.html` file (works completely offline), vector `.svg`, or high-DPI `.png`.
+  Export as a single self-contained `.html` file (works completely offline), vector `.svg`, or high-DPI `.png` (`1x` / `2x` / `3x`).
 - **Bilingual UI**  
   Instant switching between English and Simplified Chinese with persistent local preferences.
 
@@ -42,7 +44,13 @@ A lightweight, 100% offline, local-first Markdown mind-mapping desktop applicati
 
 - **Core**: Rust + [Tauri 2](https://tauri.app "Tauri 2 official website")
 - **Frontend**: Vite + TypeScript
-- **Rendering**: `@markmap/parse`, `@markmap/view`, `@markmap/toolbar`, `@markmap/plugin-math` (1.x)
+- **Rendering**: `@markmap/parse`, `@markmap/render`, `@markmap/view`, `@markmap/canvas`, `@markmap/page`, `@markmap/toolbar`, `@markmap/plugin-math` (1.x)
+
+---
+
+## 📋 Documentation
+
+- [Product Requirements Document (v1.0 MVP)](./PRD.md)
 
 ---
 
