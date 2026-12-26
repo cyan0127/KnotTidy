@@ -1,4 +1,4 @@
-export type Language = "en" | "zh-CN";
+export type Language = "en" | "zh-CN" | "zh-TW" | "ja" | "ko" | "es";
 export type ThemeName = "classic" | "cards" | "minimal";
 export type LayoutName = "tree" | "two-sided" | "org-chart";
 export type ColorSchemePref = "light" | "dark" | "system";
@@ -12,6 +12,7 @@ export interface AppSettings {
   viewMode: ViewMode;
   splitRatio: number;
   recentFiles: string[];
+  maxWidth: number;
 }
 
 export interface FilePayload {
@@ -33,6 +34,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   viewMode: "split",
   splitRatio: 0.42,
   recentFiles: [],
+  maxWidth: 360,
 };
 
 export const DEFAULT_MARKDOWN = `# KnotTidy

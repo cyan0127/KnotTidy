@@ -35,8 +35,18 @@
   无缝切换 Markmap 1.x 原生 **Classic**、**Cards**、**Minimal** 三套主题（支持明暗模式），以及 **Tree**、**Two-Sided**、**Org-Chart** 布局。
 - **纯本地多格式导出**  
   支持一键导出完全离线的单文件 `.html`、矢量 `.svg`，以及 `1x` / `2x` / `3x` 高清 `.png`。
-- **中英双语界面**  
-  顶部工具栏一键实时切换简体中文与 English，偏好设置持久化保存在本地。
+- **六语言界面**  
+  可在简体中文、English、繁體中文、日本語、한국어与 Español 之间即时切换，偏好设置持久化保存在本地。
+
+## 预览
+
+以下浅色 / 深色脑图由公开演示文稿 [`docs/assets/preview-demo.md`](docs/assets/preview-demo.md) 渲染：
+
+![KnotTidy 浅色预览](docs/assets/preview-light.svg)
+
+![KnotTidy 深色预览](docs/assets/preview-dark.svg)
+
+![Palette D-v2](docs/assets/palette-d-v2.svg)
 
 ---
 

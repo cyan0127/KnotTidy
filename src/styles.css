@@ -1,34 +1,38 @@
 :root {
-  --bg: #eef2f0;
-  --bg-elev: #f7faf8;
-  --bg-pane: #fbfcfb;
-  --ink: #1c2421;
-  --ink-soft: #4d5b56;
-  --line: #d5ded9;
-  --accent: #0f766e;
-  --accent-ink: #f4faf8;
-  --danger: #9a3412;
-  --banner: #ecfdf5;
-  --shadow: 0 10px 30px rgba(28, 36, 33, 0.08);
-  --font-ui: "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+  --bg: #f8f6f2;
+  --bg-elev: #faf8f5;
+  --bg-pane: #faf8f5;
+  --bg-node: #fffdf9;
+  --ink: #22201d;
+  --ink-soft: #6e6a63;
+  --line: #e5e0d6;
+  --accent: #005c7a;
+  --accent-ink: #f8f6f2;
+  --danger: #923a38;
+  --banner: #f3efe6;
+  --shadow: 0 10px 30px rgba(34, 32, 29, 0.08);
+  --font-ui: "Noto Sans CJK SC", "Noto Sans CJK TC", "Noto Sans CJK JP", "Noto Sans CJK KR", "Source Han Sans SC", "Source Han Sans", "Microsoft YaHei UI", "Microsoft JhengHei UI", "Yu Gothic UI", "Malgun Gothic", "Segoe UI", "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", -apple-system, sans-serif;
   --font-mono: "Cascadia Code", "Sarasa Mono SC", ui-monospace, monospace;
   --toolbar-h: 48px;
   --split-ratio: 0.42;
+  --focus-ring: #3b498e;
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  --bg: #151a18;
-  --bg-elev: #1c2320;
-  --bg-pane: #171d1b;
-  --ink: #e7eeea;
-  --ink-soft: #a7b4ae;
-  --line: #2c3833;
-  --accent: #2dd4bf;
-  --accent-ink: #08211d;
-  --danger: #fdba74;
-  --banner: #16302b;
+  --bg: #181715;
+  --bg-elev: #1e1d1a;
+  --bg-pane: #1e1d1a;
+  --bg-node: #21201d;
+  --ink: #e6e3dc;
+  --ink-soft: #9c978e;
+  --line: #302e2a;
+  --accent: #7cc7e4;
+  --accent-ink: #181715;
+  --danger: #ec9690;
+  --banner: #21201d;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  --focus-ring: #94a7ed;
   color-scheme: dark;
 }
 
@@ -51,7 +55,8 @@ body {
 }
 
 button,
-select {
+select,
+input {
   font: inherit;
   color: inherit;
 }
@@ -107,7 +112,8 @@ select {
 
 .toolbar button,
 .toolbar select,
-.menu-panel button {
+.menu-panel button,
+.view-settings button {
   height: 30px;
   border: 1px solid var(--line);
   background: var(--bg-pane);
@@ -118,13 +124,27 @@ select {
 
 .toolbar button:hover,
 .menu-panel button:hover,
-.toolbar button.active {
+.toolbar button.active,
+.view-settings button:hover {
   border-color: var(--accent);
 }
 
 .toolbar button.active {
   background: var(--accent);
   color: var(--accent-ink);
+}
+
+.toolbar button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.toolbar button:focus-visible,
+.toolbar select:focus-visible,
+.view-settings button:focus-visible,
+.view-settings input:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
 }
 
 .toolbar label {
@@ -205,6 +225,30 @@ select {
   min-height: 0;
 }
 
+.editor-pane {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-pane);
+}
+
+.editor-pane [data-editor-host] {
+  flex: 1;
+  min-height: 0;
+}
+
+.editor-status {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-elev);
+}
+
+.editor-status[hidden] {
+  display: none;
+}
+
 .splitter {
   cursor: col-resize;
   background: var(--line);
@@ -220,6 +264,10 @@ select {
   grid-template-columns: 44px 1fr;
   height: 100%;
   background: var(--bg-pane);
+}
+
+.editor.is-locked .editor-input {
+  cursor: default;
 }
 
 .editor-gutter {
@@ -263,14 +311,14 @@ select {
 }
 
 .tok-heading { color: var(--accent); font-weight: 650; }
-.tok-code { color: #9a3412; }
+.tok-code { color: #924f26; }
 .tok-strong { font-weight: 700; }
 .tok-em { font-style: italic; }
 .tok-list { color: var(--accent); }
-.tok-link { color: #0f5f8a; }
+.tok-link { color: #3b498e; }
 
-:root[data-theme="dark"] .tok-code { color: #fdba74; }
-:root[data-theme="dark"] .tok-link { color: #7dd3fc; }
+:root[data-theme="dark"] .tok-code { color: #dc9974; }
+:root[data-theme="dark"] .tok-link { color: #94a7ed; }
 
 .map-pane {
   position: relative;
@@ -281,6 +329,12 @@ select {
   width: 100%;
   height: 100%;
   display: block;
+  cursor: grab;
+  background: var(--bg);
+}
+
+.map-svg:active {
+  cursor: grabbing;
 }
 
 .map-toolbar {
@@ -289,10 +343,62 @@ select {
   bottom: 12px;
 }
 
+.view-settings {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 5;
+}
+
+.view-settings-panel {
+  position: absolute;
+  left: 0;
+  bottom: 36px;
+  width: 220px;
+  padding: 10px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 8px;
+}
+
+.view-settings-panel[hidden] {
+  display: none;
+}
+
+.view-settings-panel label {
+  display: grid;
+  gap: 6px;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.view-settings-panel input[type="range"] {
+  width: 100%;
+}
+
+.view-settings-hint {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 11px;
+}
+
 .markmap-toolbar {
   background: var(--bg-elev);
   border: 1px solid var(--line);
   border-radius: 8px;
+}
+
+.map-svg g[data-key^="edge:"] {
+  opacity: 0.65;
+}
+
+.map-svg:focus-visible,
+.map-svg g[data-key^="node:"]:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 .drop-hint {
@@ -311,7 +417,7 @@ select {
 }
 
 .confirm::backdrop {
-  background: rgba(16, 22, 20, 0.35);
+  background: rgba(24, 23, 21, 0.35);
 }
 
 .confirm-actions {

@@ -60,11 +60,22 @@ Manual Windows checks for release candidates and desktop-facing PRs. Tick items 
 - [ ] Paths that escape the document directory (`../` or a symlink outside the root) do not render.
 - [ ] Offline HTML export inlines the local relative image so the `.html` file still shows it after the original image file is moved away.
 
-## Language switching (EN / zh-CN)
+## Language switching (6 locales)
 
-- [ ] The toolbar language control switches the UI between **English** and **简体中文** without a restart.
-- [ ] Menus, tooltips, dialogs, banners, and the unsaved-change prompt all update.
+- [ ] The toolbar language control switches the UI among **简体中文**, **English**, **繁體中文**, **日本語**, **한국어**, and **Español** without a restart.
+- [ ] Menus, tooltips, dialogs, banners, wrap settings, Edit Lock, and the unsaved-change prompt all update.
 - [ ] The chosen language persists after quit and relaunch.
+
+## v0.1.1 rendering, wrap, lock, and theme
+
+- [ ] Long CJK/Latin nodes wrap at the default **360px** width.
+- [ ] The map-corner **View** popover snap slider offers **240 / 320 / 400 / 520 / no wrap**, updates the live map immediately, and persists in `settings.json`.
+- [ ] YAML frontmatter `markmap.maxWidth` overrides the global wrap width.
+- [ ] Ordered lists keep `1.`, `2.`, `3.` numbering, including nested ordered lists, without changing the `.md` source.
+- [ ] Descendants inherit the top-level branch color from Palette D-v2.
+- [ ] Light mode uses Warm Paper surfaces; dark mode uses Deep Warm Charcoal surfaces.
+- [ ] **Edit Lock** (`Ctrl+L` / `Cmd+L`) makes the editor read-only, blocks overwrite save, and still allows copy, Save As, export, pan/zoom, and external reload.
+- [ ] Empty mind-map canvas shows a grab cursor; dragging shows grabbing; nodes and fold handles stay pointer.
 
 ## Light / dark themes
 

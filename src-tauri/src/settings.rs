@@ -14,6 +14,12 @@ pub struct AppSettings {
     pub view_mode: String,
     pub split_ratio: f64,
     pub recent_files: Vec<String>,
+    #[serde(default = "default_max_width")]
+    pub max_width: i64,
+}
+
+fn default_max_width() -> i64 {
+    360
 }
 
 impl Default for AppSettings {
@@ -26,6 +32,7 @@ impl Default for AppSettings {
             view_mode: "split".into(),
             split_ratio: 0.42,
             recent_files: Vec::new(),
+            max_width: default_max_width(),
         }
     }
 }

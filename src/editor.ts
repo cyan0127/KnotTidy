@@ -3,6 +3,8 @@ export interface EditorHandle {
   getValue(): string;
   setValue(value: string): void;
   focus(): void;
+  setLocked(locked: boolean): void;
+  isLocked(): boolean;
   onChange(handler: (value: string) => void): void;
 }
 
@@ -68,6 +70,7 @@ export function createEditor(host: HTMLElement): EditorHandle {
   const highlight = host.querySelector<HTMLElement>(".editor-highlight")!;
   const input = host.querySelector<HTMLTextAreaElement>(".editor-input")!;
   let changeHandler: ((value: string) => void) | null = null;
+  let locked = false;
 
   const sync = () => {
     const value = input.value;
@@ -78,7 +81,23 @@ export function createEditor(host: HTMLElement): EditorHandle {
     gutter.scrollTop = input.scrollTop;
   };
 
+  const blockIfLocked = (event: Event) => {
+    if (!locked) return;
+    event.preventDefault();
+  };
+
+  input.addEventListener("beforeinput", (event) => {
+    if (locked) event.preventDefault();
+  });
+  input.addEventListener("paste", blockIfLocked);
+  input.addEventListener("cut", blockIfLocked);
+  input.addEventListener("drop", blockIfLocked);
   input.addEventListener("input", () => {
+    if (locked) {
+      input.value = input.dataset.lockedValue ?? input.value;
+      sync();
+      return;
+    }
     sync();
     changeHandler?.(input.value);
   });
@@ -88,6 +107,18 @@ export function createEditor(host: HTMLElement): EditorHandle {
     gutter.scrollTop = input.scrollTop;
   });
   input.addEventListener("keydown", (event) => {
+    if (locked) {
+      const key = event.key.toLowerCase();
+      const mod = event.ctrlKey || event.metaKey;
+      if (mod && (key === "z" || key === "y" || key === "x" || key === "v")) {
+        event.preventDefault();
+        return;
+      }
+      if (key === "backspace" || key === "delete" || key === "enter" || key === "tab") {
+        event.preventDefault();
+        return;
+      }
+    }
     if (event.key === "Tab") {
       event.preventDefault();
       indentSelection(input, event.shiftKey);
@@ -103,9 +134,18 @@ export function createEditor(host: HTMLElement): EditorHandle {
     getValue: () => input.value,
     setValue(value: string) {
       input.value = value;
+      input.dataset.lockedValue = value;
       sync();
     },
     focus: () => input.focus(),
+    setLocked(next: boolean) {
+      locked = next;
+      input.readOnly = next;
+      input.dataset.lockedValue = input.value;
+      host.classList.toggle("is-locked", next);
+      input.setAttribute("aria-readonly", next ? "true" : "false");
+    },
+    isLocked: () => locked,
     onChange(handler) {
       changeHandler = handler;
     },

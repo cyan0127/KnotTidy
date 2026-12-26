@@ -35,8 +35,18 @@ A lightweight, 100% offline, local-first Markdown mind-mapping desktop applicati
   Switch seamlessly between Markmap 1.x native **Classic**, **Cards**, and **Minimal** themes (with Light/Dark mode) and **Tree**, **Two-Sided**, and **Org-Chart** layouts.
 - **Standalone Offline Export**  
   Export as a single self-contained `.html` file (works completely offline), vector `.svg`, or high-DPI `.png` (`1x` / `2x` / `3x`).
-- **Bilingual UI**  
-  Instant switching between English and Simplified Chinese with persistent local preferences.
+- **Six-language UI**  
+  Instant switching among Simplified Chinese, English, Traditional Chinese, Japanese, Korean, and Spanish with persistent local preferences.
+
+## Preview
+
+Light and dark mind-map renders from the public demo fixture in [`docs/assets/preview-demo.md`](docs/assets/preview-demo.md):
+
+![KnotTidy light preview](docs/assets/preview-light.svg)
+
+![KnotTidy dark preview](docs/assets/preview-dark.svg)
+
+![Palette D-v2](docs/assets/palette-d-v2.svg)
 
 ---
 

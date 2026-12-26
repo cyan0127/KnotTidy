@@ -167,6 +167,7 @@ markmap:
   layout: two-sided     # tree | two-sided | org-chart
   colorScheme: auto     # light | dark | auto
   foldLevel: 2          # collapse branches deeper than level 2
+  maxWidth: 360         # wrap width in px; 0 disables wrapping
 ---
 
 # My Mind Map
@@ -182,4 +183,5 @@ markmap:
 | `Ctrl+Shift+S` | Save As |
 | `Ctrl+\` | Cycle view mode (Editor / Split / Map) |
 | `Ctrl+0` | Fit mind map to window |
+| `Ctrl+L` | Toggle Edit Lock (read-only) |
 | `Tab` / `Shift+Tab` | Indent / outdent lines in editor |
