@@ -52,13 +52,20 @@ A lightweight, 100% offline, local-first Markdown mind-mapping desktop applicati
 
 ## Preview
 
+Quiet Clarity (D-v2) 8-hue branch palette:
+
+![Palette D-v2](docs/assets/palette-d-v2.svg)
+
+<details>
+<summary>SVG export samples (light & dark renders from <code>docs/assets/preview-demo.md</code>)</summary>
+
 Light and dark mind-map renders from the public demo fixture in [`docs/assets/preview-demo.md`](docs/assets/preview-demo.md):
 
 ![KnotTidy light preview](docs/assets/preview-light.svg)
 
 ![KnotTidy dark preview](docs/assets/preview-dark.svg)
 
-![Palette D-v2](docs/assets/palette-d-v2.svg)
+</details>
 
 ---
 
