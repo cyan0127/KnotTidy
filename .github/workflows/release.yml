@@ -152,9 +152,17 @@ jobs:
             "SHA256SUMS.txt"
           )
 
+          $notesFile = "docs/releases/$tag.md"
+          $hasNotes = (Test-Path $notesFile) -and ((Get-Item $notesFile).Length -gt 0)
+
           gh release view $tag 2>$null
           if ($LASTEXITCODE -eq 0) {
             gh release upload $tag @assets --clobber
+            if ($hasNotes) {
+              gh release edit $tag --title $tag --notes-file $notesFile
+            }
+          } elseif ($hasNotes) {
+            gh release create $tag @assets --notes-file $notesFile --verify-tag --title $tag
           } else {
             gh release create $tag @assets --generate-notes --verify-tag --title $tag
           }
