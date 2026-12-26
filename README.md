@@ -48,6 +48,22 @@ A lightweight, 100% offline, local-first Markdown mind-mapping desktop applicati
 
 ---
 
+## 🚀 Development
+
+```bash
+npm install
+npm run tauri dev
+```
+
+```bash
+npm run typecheck
+npm test
+npm run build
+npm run tauri build
+```
+
+Windows CI builds the `.msi` / `.exe` installers and a portable `KnotTidy-portable-win-x64.zip`. Portable mode stores preferences in a local `data/` folder when `portable.flag`, `portable.txt`, or `data/` sits next to `KnotTidy.exe`.
+
 ## 📋 Documentation
 
 - [Product Requirements Document (v1.0 MVP)](./PRD.md)

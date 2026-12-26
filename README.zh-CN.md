@@ -48,6 +48,22 @@
 
 ---
 
+## 🚀 开发
+
+```bash
+npm install
+npm run tauri dev
+```
+
+```bash
+npm run typecheck
+npm test
+npm run build
+npm run tauri build
+```
+
+Windows CI 会同时产出 `.msi` / `.exe` 安装包，以及便携版 `KnotTidy-portable-win-x64.zip`。当 `KnotTidy.exe` 旁存在 `portable.flag`、`portable.txt` 或 `data/` 目录时，偏好设置会写入本地 `data/` 文件夹。
+
 ## 📋 相关文档
 
 - [产品需求文档（v1.0 MVP，英文版）](./PRD.md)

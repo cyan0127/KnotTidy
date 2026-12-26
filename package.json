@@ -1,0 +1,36 @@
+{
+  "name": "knottidy",
+  "private": true,
+  "version": "1.0.0",
+  "description": "KnotTidy Desktop — 100% local Markdown mind-mapping",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@markmap/canvas": "1.2.0",
+    "@markmap/page": "1.2.0",
+    "@markmap/parse": "1.2.0",
+    "@markmap/plugin-math": "1.2.0",
+    "@markmap/render": "1.2.0",
+    "@markmap/toolbar": "1.2.0",
+    "@markmap/view": "1.2.0",
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/plugin-dialog": "^2.9.0",
+    "@tauri-apps/plugin-fs": "^2.8.0",
+    "@tauri-apps/plugin-store": "^2.5.1"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1",
+    "@types/node": "^26.6.12",
+    "jsdom": "^31.3.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
