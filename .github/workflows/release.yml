@@ -69,6 +69,8 @@ jobs:
           New-Item -ItemType Directory -Path $stage | Out-Null
 
           Copy-Item $exe (Join-Path $stage "KnotTidy.exe")
+          Copy-Item "LICENSE" (Join-Path $stage "LICENSE")
+          Copy-Item "THIRD_PARTY_NOTICES.md" (Join-Path $stage "THIRD_PARTY_NOTICES.md")
           Set-Content -Path (Join-Path $stage "portable.flag") -Value "" -NoNewline
           @"
           KnotTidy portable for Windows x64
