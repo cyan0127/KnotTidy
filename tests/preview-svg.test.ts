@@ -25,11 +25,35 @@ describe("documentation preview SVGs", () => {
     const dark = readFileSync(join(process.cwd(), "docs/assets/preview-dark.svg"), "utf8");
     expect(light).toContain("#F8F6F2");
     expect(light).toContain("#005C7A");
+    expect(light).toContain("#924F26");
+    expect(light).toContain("#76376E");
+    expect(light).toContain("#096754");
     expect(dark).toContain("#181715");
     expect(dark).toContain("#7CC7E4");
+    expect(dark).toContain("#DC9974");
+    expect(dark).toContain("#D292C8");
+    expect(dark).toContain("#84D3BD");
     expect(light).toContain("1. 把一段足够长的中英混合句子放进节点");
-    expect(light).toContain("1. 嵌套步骤一 Nested step one stays numbered.");
+    expect(light).toContain("1. 嵌套步骤一 Nested step one stays");
+    expect(light).toContain("numbered.");
+    expect(light).toContain('transform="matrix(1 0 0 1 18 8)"');
     expect(light).toContain("Noto Sans CJK SC");
     expect(light).toContain("opacity=\"0.65\"");
+    const headingColors = [
+      ["01 采集 Capture", "0"],
+      ["02 整理 Shape", "1"],
+      ["03 本地 Local", "2"],
+      ["04 导出 Export", "3"],
+      ["05 阅读 Read", "4"],
+      ["06 保护 Protect", "5"],
+      ["07 语言 Language", "6"],
+      ["08 校对 Review", "7"],
+    ] as const;
+    for (const [label, index] of headingColors) {
+      const at = light.indexOf(label);
+      expect(at).toBeGreaterThan(-1);
+      const card = light.slice(Math.max(0, at - 900), at);
+      expect(card).toContain(`stroke:var(--mm-branch-${index})`);
+    }
   });
 });

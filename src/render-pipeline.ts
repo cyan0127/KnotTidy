@@ -4,6 +4,8 @@ export const DEFAULT_MAX_WIDTH = 360;
 export const MAX_WIDTH_SNAP_STOPS = [240, 320, 400, 520, 0] as const;
 export const BRANCH_COLOR_DEPTH = 2;
 export const EDGE_OPACITY = 0.65;
+export const CARD_NODE_PADDING: [number, number, number, number] = [8, 18, 8, 18];
+export const WRAP_WIDTH_BUFFER = 16;
 
 export const LIGHT_BRANCH_PALETTE = [
   "#005C7A",
@@ -119,6 +121,11 @@ export function nearestSnapMaxWidth(value: number): number {
     }
   }
   return best;
+}
+
+export function layoutWrapWidth(maxWidth: number): number {
+  if (maxWidth <= 0) return 0;
+  return Math.max(1, maxWidth - WRAP_WIDTH_BUFFER);
 }
 
 export function normalizeMaxWidth(value: unknown, fallback = DEFAULT_MAX_WIDTH): number {
@@ -359,7 +366,7 @@ export function mergeExportFrontmatter(
     layout: settings.layout,
     colorScheme: settings.colorScheme === "system" ? "auto" : settings.colorScheme,
     maxWidth,
-    wrapWidth: maxWidth,
+    wrapWidth: layoutWrapWidth(maxWidth),
     colorDepth: BRANCH_COLOR_DEPTH,
   };
   const prepared = prepareMarkdownForRender(markdown);

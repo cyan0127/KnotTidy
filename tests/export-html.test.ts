@@ -19,7 +19,8 @@ describe("offline HTML export", () => {
     expect(markdown).toContain("theme: cards");
     expect(markdown).toContain("layout: org-chart");
     expect(markdown).toContain("colorScheme: dark");
-    expect(markdown).toContain("wrapWidth: 360");
+    expect(markdown).toContain("maxWidth: 360");
+    expect(markdown).toContain("wrapWidth: 344");
     expect(markdown).toContain("colorDepth: 2");
   });
 

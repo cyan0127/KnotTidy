@@ -15,6 +15,7 @@ try {
   const render = await server.ssrLoadModule("@markmap/render");
   const pipeline = await server.ssrLoadModule("/src/render-pipeline.ts");
   const themes = await server.ssrLoadModule("/src/themes.ts");
+  const branchColors = await server.ssrLoadModule("/src/branch-colors.ts");
 
   const fixture = readFileSync(join(root, "docs/assets/preview-demo.md"), "utf8");
   const outDir = join(root, "docs/assets");
@@ -35,12 +36,18 @@ try {
     const config = pipeline.resolveRenderConfig(fixture, settings, scheme === "dark");
     const prepared = pipeline.prepareMarkdownForRender(fixture);
     const { root: tree } = parse(prepared);
+    branchColors.registerBranchColorIndex(tree);
     const theme = themes.createKnotTidyTheme("cards", scheme);
+    const measurer = {
+      measure(text, font) {
+        return render.approximateMeasurer.measure(text, font) * 1.08;
+      },
+    };
     const result = await render.renderTreeAsync(tree, {
-      measurer: render.approximateMeasurer,
+      measurer,
       theme,
       layout: render.builtinLayouts.tree,
-      wrapWidth: config.wrapWidth,
+      wrapWidth: pipeline.layoutWrapWidth(config.maxWidth),
       plugins: render.defaultContentPlugins,
     });
     let svg = render.toSVGString(result, {

@@ -14,7 +14,18 @@ import {
   resolveRenderConfig,
 } from "../src/render-pipeline";
 import { parse } from "@markmap/parse";
+import {
+  approximateMeasurer,
+  builtinLayouts,
+  defaultContentPlugins,
+  renderTree,
+} from "@markmap/render";
+import {
+  registerBranchColorIndex,
+  topLevelBranchColors,
+} from "../src/branch-colors";
 import { createKnotTidyTheme } from "../src/themes";
+import { CARD_NODE_PADDING, layoutWrapWidth } from "../src/render-pipeline";
 
 const settings = {
   theme: "classic" as const,
@@ -54,6 +65,60 @@ describe("branch color inheritance", () => {
     expect(theme.font.family).toBe(FONT_FALLBACK_STACK);
     const configured = theme.configure?.({ color: [...LIGHT_BRANCH_PALETTE], colorDepth: 2 });
     expect(configured?.tokens["mm-branch-7"]).toBe("#096754");
+  });
+
+  it("maps eight top-level branches to D-v2 colors in exact index order", () => {
+    const markdown = [
+      "# Palette order",
+      "",
+      "## 01 Capture",
+      "- child of 01",
+      "## 02 Shape",
+      "- child of 02",
+      "## 03 Local",
+      "- child of 03",
+      "## 04 Export",
+      "- child of 04",
+      "## 05 Read",
+      "- child of 05",
+      "## 06 Protect",
+      "- child of 06",
+      "## 07 Language",
+      "- child of 07",
+      "## 08 Review",
+      "- child of 08",
+    ].join("\n");
+    const tree = parse(markdown).root;
+    registerBranchColorIndex(tree);
+    const lightColors = topLevelBranchColors(tree, LIGHT_BRANCH_PALETTE);
+    const darkTree = parse(markdown).root;
+    const darkColors = topLevelBranchColors(darkTree, DARK_BRANCH_PALETTE);
+    expect(lightColors).toEqual([...LIGHT_BRANCH_PALETTE]);
+    expect(darkColors).toEqual([...DARK_BRANCH_PALETTE]);
+    expect(new Set(lightColors).size).toBe(8);
+    for (let index = 1; index < lightColors.length; index += 1) {
+      expect(lightColors[index]).not.toBe(lightColors[index - 1]);
+    }
+
+    const theme = createKnotTidyTheme("cards", "light");
+    registerBranchColorIndex(tree);
+    const result = renderTree(tree, {
+      measurer: approximateMeasurer,
+      theme,
+      layout: builtinLayouts.tree,
+      wrapWidth: layoutWrapWidth(DEFAULT_MAX_WIDTH),
+      plugins: defaultContentPlugins,
+    });
+    const strokes = result.primitives
+      .filter((primitive) => primitive.kind === "group")
+      .flatMap((primitive) => (primitive.kind === "group" ? primitive.children : []))
+      .filter((primitive) => primitive.kind === "rect" && primitive.stroke)
+      .map((primitive) => (primitive.kind === "rect" ? primitive.stroke : ""));
+    for (const [index, color] of LIGHT_BRANCH_PALETTE.entries()) {
+      expect(strokes).toContain(`var(--mm-branch-${index})`);
+      expect(theme.tokens[`mm-branch-${index}`]).toBe(color);
+    }
+    expect(theme.node.padding).toEqual([...CARD_NODE_PADDING]);
   });
 });
 

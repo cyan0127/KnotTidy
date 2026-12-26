@@ -8,8 +8,10 @@ import {
 } from "@markmap/render";
 import { createToolbar, type Toolbar } from "@markmap/toolbar";
 import { Markmap, resolveViewOptions } from "@markmap/view";
+import { registerBranchColorIndex } from "./branch-colors";
 import {
   prepareMarkdownForRender,
+  layoutWrapWidth,
   resolveRenderConfig,
   resolvedScheme,
   type ViewRenderSettings,
@@ -60,21 +62,21 @@ export function createMindmap(
         zoom: true,
         pan: true,
         duration: 280,
-        wrapWidth: config.wrapWidth,
+        wrapWidth: layoutWrapWidth(config.maxWidth),
         plugins: [...defaultContentPlugins, mathContent],
       },
       {
         theme: config.theme,
         layout: config.layout,
         colorScheme: resolvedColorScheme(config.colorScheme),
-        wrapWidth: config.wrapWidth,
+        wrapWidth: layoutWrapWidth(config.maxWidth),
         color: [...config.palette],
         colorDepth: config.colorDepth,
       },
     );
     return {
       ...options,
-      wrapWidth: config.wrapWidth,
+      wrapWidth: layoutWrapWidth(config.maxWidth),
       theme: themes[config.theme],
       layout: builtinLayouts[config.layout],
     };
@@ -118,6 +120,7 @@ export function createMindmap(
       lastMarkdown = markdown;
       const prepared = prepareMarkdownForRender(markdown);
       const { root, frontmatter } = parse(prepared, { plugins: [remarkMath] });
+      registerBranchColorIndex(root);
       const markmapFm =
         frontmatter && typeof frontmatter === "object"
           ? (frontmatter as { markmap?: unknown }).markmap
@@ -127,7 +130,7 @@ export function createMindmap(
       const { options } = resolveViewOptions(viewOptions(markdown), markmapFm);
       mm.setTree(root, {
         ...options,
-        wrapWidth: config.wrapWidth,
+        wrapWidth: layoutWrapWidth(config.maxWidth),
         theme: themes[config.theme],
         layout: builtinLayouts[config.layout],
         colorScheme: resolvedColorScheme(config.colorScheme),
