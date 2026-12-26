@@ -1,0 +1,84 @@
+name: Bug Report / 缺陷反馈
+description: Report a bug or unexpected behavior in KnotTidy / 报告 KnotTidy 的异常或缺陷
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue! Please fill out the details below so we can reproduce and fix it quickly.
+        感谢反馈！请填写以下信息以便我们快速复现和定位问题。
+
+  - type: dropdown
+    id: distribution
+    attributes:
+      label: Distribution / 安装方式
+      description: Which package are you running? / 你当前使用的是哪种包？
+      options:
+        - Windows Portable (.zip)
+        - Windows Installer (.msi / .exe)
+        - macOS
+        - Linux
+        - Built from source / 源码自编译
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version & OS / 版本与系统
+      description: App version and OS version / 应用版本与操作系统版本
+      placeholder: "e.g. v1.0.0, Windows 11 24H2"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area / 问题模块
+      options:
+        - Editor & Split View / 编辑器与分屏
+        - Mind Map Rendering & Themes / 脑图渲染与主题布局
+        - File Open / Save / Watcher / 文件读写与外部监听
+        - Export (HTML / SVG / PNG) / 本地导出
+        - Images & Offline Security / 本地图片与离线安全
+        - Bilingual UI (EN / zh-CN) / 双语界面
+        - Portable Mode & Settings / 便携模式与配置
+        - Other / 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened? / 问题描述
+      description: Describe the bug clearly / 简要说明实际发生的问题
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce / 复现步骤
+      placeholder: |
+        1. Open KnotTidy
+        2. ...
+        3. See error
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior / 预期行为
+      description: What did you expect to happen? / 你期望出现什么效果？
+    validations:
+      required: false
+
+  - type: textarea
+    id: sample
+    attributes:
+      label: Minimal Markdown Sample or Screenshots / 最小复现 Markdown 或截图
+      description: Paste a minimal Markdown snippet (with no private data) or drag screenshots here / 可粘贴不含隐私的最小复现 Markdown 或拖入截图
+    validations:
+      required: false
