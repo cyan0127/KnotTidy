@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Markdown Writing Guide / Markdown 编写指南
+    url: https://github.com/cyan0127/KnotTidy/blob/main/docs/MARKDOWN_GUIDE.zh-CN.md
+    about: Check Markdown syntax, math, local images, folding, and frontmatter options / 查看 Markdown 语法、公式、本地图片、折叠与 Frontmatter 说明
+  - name: Product Requirements (PRD) / 产品需求文档
+    url: https://github.com/cyan0127/KnotTidy/blob/main/PRD.md
+    about: Review KnotTidy Desktop v1.0 MVP scope and offline security constraints / 查看 v1.0 MVP 范围与纯本地离线安全约束
